@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f3ff">
+  <meta name="application-name" content="节拍器">
+  <meta name="description" content="用于音乐练习的节拍器，支持调速、拍号切换和点击测速。">
+  <title>节拍器</title>
+  <link rel="manifest" href="./manifest.webmanifest" crossorigin="use-credentials">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="metronome.js" defer></script>
+  <script src="offline.js" defer></script>
+</head>
+<body>
+  <main class="app">
+    <header class="app-header">
+      <span class="brand-icon" aria-hidden="true"><i></i></span>
+      <h1>节拍器</h1>
+    </header>
+
+    <div class="panel">
+      <section class="tempo" aria-label="速度">
+        <div class="dial">
+          <div class="dial-ticks" id="dial-ticks" aria-hidden="true"></div>
+          <div class="dial-value">
+            <input id="bpm" type="number" min="30" max="240" value="120" aria-label="速度，BPM" inputmode="numeric">
+            <span id="bpm-unit">BPM</span>
+            <div class="tempo-marking" title="速度术语的常见参考范围">
+              <span id="tempo-term" lang="it">Allegro</span>
+              <span aria-hidden="true">·</span>
+              <span id="tempo-reference">120–168 BPM</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="tempo-controls">
+          <button id="slower" class="step" type="button" aria-label="减慢 1 BPM">−</button>
+          <div class="tempo-scale">
+            <input id="tempo" class="range" type="range" min="30" max="240" value="120" aria-label="调节速度，BPM">
+            <div class="range-labels" aria-hidden="true"><span>30</span><span>240</span></div>
+          </div>
+          <button id="faster" class="step" type="button" aria-label="加快 1 BPM">+</button>
+        </div>
+
+        <div class="beats" id="beats" aria-hidden="true"></div>
+      </section>
+
+      <section class="settings" aria-label="节拍设置">
+        <div class="setting meter-setting">
+          <span class="label" id="meter-label">拍号</span>
+          <div class="segments" role="group" aria-labelledby="meter-label">
+            <button type="button" data-meter="2" aria-pressed="false">2/4</button>
+            <button type="button" data-meter="3" aria-pressed="false">3/4</button>
+            <button type="button" data-meter="4" aria-pressed="true">4/4</button>
+            <button type="button" data-meter="6" aria-pressed="false">6/8</button>
+          </div>
+        </div>
+        <div class="setting sound-setting">
+          <div class="accent-setting">
+            <span class="label" id="accent-label">首拍重音</span>
+            <button id="accent" class="switch" type="button" role="switch" aria-checked="true" aria-labelledby="accent-label"></button>
+          </div>
+          <div class="volume-setting">
+            <label class="label" for="volume">音量</label>
+            <input id="volume" class="range" type="range" min="0" max="100" value="70">
+          </div>
+        </div>
+      </section>
+
+      <div class="actions">
+        <button id="play" class="primary" type="button"><span class="play-icon" aria-hidden="true"></span><span id="play-label">开始</span></button>
+        <button id="tap" type="button">点击测速</button>
+      </div>
+      <p id="message" class="message" role="status" hidden></p>
+    </div>
+
+    <footer class="page-footer">
+      <span class="shortcut"><kbd>空格</kbd> 开始 / 停止</span>
+      <span id="offline-status" role="status"></span>
+    </footer>
+  </main>
+</body>
+</html>
