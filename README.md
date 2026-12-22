@@ -18,3 +18,7 @@ A browser-based metronome for musicians, music students and teachers. Set your t
 [Open the metronome](https://tempo-studio-mx4vjc4p.wholeanchovy16.chatgpt.site/)
 
 欢迎体验。若遇到节奏、音量或界面问题，可以通过本仓库的 Issues 提出反馈。
+
+
+## 支持项目
+节拍器仍免费使用。欢迎通过 [爱发电](https://ifdian.net/a/freemetronome) 自愿支持。
